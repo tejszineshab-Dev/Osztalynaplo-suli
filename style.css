@@ -11,16 +11,21 @@ body {
 
 h1 {
     font-size: 70px;
+    transition: color 0.2s ease;
+}
+
+h1:hover {
+    color: rgb(51, 145, 0);
 }
 
 h2 {
-    font-size:40px;
+    font-size: 40px;
 }
 
 #selects select {
     margin: 10px;
     border: 1px white solid;
-    filter: drop-shadow(0px 0px 5px white);
+    filter: drop-shadow(0px 0px 3px white);
     border-radius: 15px;
     padding: 5px;
     transition: filter 0.1s ease;
@@ -28,7 +33,7 @@ h2 {
 }
 
 #selects select:hover {
-    filter: drop-shadow(0px 0px 15px white);
+    filter: drop-shadow(0px 0px 10px white);
 }
 
 /* NAVBAR */
@@ -38,7 +43,15 @@ ul {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background-color: #333333;
+    background-color: rgb(51, 145, 0);
+    border-radius: 15px;
+    filter: drop-shadow(#000000 0px 0px 0px);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+ul:hover {
+    transform: scale(1.01,1.01);
+    filter: drop-shadow(#000000 0px 0px 10px);
 }
 
 ul li {
@@ -61,9 +74,14 @@ ul li a:hover {
 
 #submitBtn {
     border: 1px white solid;
-    filter: drop-shadow(0px 0px 5px white);
+    filter: drop-shadow(0px 0px 3px white);
     border-radius: 15px;
     padding: 5px;
     transition: filter 0.1s ease;
     background-color: rgb(24, 67, 0);
+    transition: filter 0.2s ease
+}
+
+#submitBtn:hover {
+    filter: drop-shadow(0px 0px 10px white);
 }
