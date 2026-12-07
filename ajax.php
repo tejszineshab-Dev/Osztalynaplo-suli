@@ -10,6 +10,13 @@ if (!isset($_SESSION["classes"])) {
 $action = $_GET["action"] ?? "";
 
 switch ($action) {
+    case "getAll":
+        echo json_encode(
+            $_SESSION["classes"] ?? [],
+            JSON_UNESCAPED_UNICODE
+        );
+        break;
+
     case "getStudents":
         $class = $_GET["class"] ?? "";
         $students = $_SESSION["classes"][$class] ?? [];

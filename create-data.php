@@ -66,5 +66,8 @@ function main(): array {
 }
 
 session_start();
-$_SESSION["classes"] = main();
+
+if (!isset($_SESSION["classes"])) {
+    $_SESSION["classes"] = main();
+}
 ?>
