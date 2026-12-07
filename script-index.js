@@ -3,12 +3,14 @@ let studentSelect = document.getElementById("studentSelect");
 let result = document.getElementById("result");
 
 function getAverage(grades) {
+    if (grades.length === 0) return 0;
+
     let sum = 0;
     for (let i = 0; i < grades.length; i++) {
-        sum += grades[i];
+        sum += Number(grades[i]);
     }
-    let avg = sum/grades.length
-    return Math.round((avg + Number.EPSILON) * 100) / 100;
+
+    return Math.round((sum / grades.length + Number.EPSILON) * 100) / 100;
 }
 
 classSelect.addEventListener("change", () => {
@@ -35,12 +37,20 @@ studentSelect.addEventListener("change", () => {
     fetch(`ajax.php?action=getGrades&class=${encodeURIComponent(classSelect.value)}&student=${encodeURIComponent(studentSelect.value)}`)
         .then(response => response.json())
         .then(data => {
-            let out = `The choosen student was: ${classSelect.value} | ${studentSelect.value} (${data.gender}) <br>`;
+            let allGrades = [];
+
+            let out = `The chosen student was: ${classSelect.value} | ${studentSelect.value} (${data.gender})<br>`;
+        
             data.grades.forEach(subjectObj => {
                 const [subject, subjectGrades] = Object.entries(subjectObj)[0];
+        
+                allGrades = allGrades.concat(subjectGrades);
+        
                 out += `${capitalize(subject)}: ${subjectGrades.join(", ")} | Average: ${getAverage(subjectGrades)}<br>`;
             });
-
+        
+            out += `<strong>Overall average: ${getAverage(allGrades)}</strong>`;
+        
             result.innerHTML = out;
         })
         .catch(error => console.error("Error:", error));
